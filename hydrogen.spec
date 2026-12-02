@@ -12,7 +12,7 @@ Version:	1.2.6
 Release:	1
 License:	GPLv2+
 Group:	Sound
-Url:	https://www.hydrogen-music.org
+Url:	http://hydrogen-music.org/
 # Submodules are a pain
 #Source0:	https://github.com/hydrogen-music/hydrogen/archive/%%{name}-%%{version}.tar.gz
 Source0:	%{name}-%{version}.tar.xz
