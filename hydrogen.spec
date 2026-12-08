@@ -8,9 +8,9 @@
 
 Summary:	An advanced Drum Machine
 Name:	hydrogen
-Version:	1.2.6
+Version:	1.2.7
 Release:	1
-License:	GPLv2+
+License:	GPL-2.0-or-later
 Group:	Sound
 Url:	http://hydrogen-music.org/
 # Submodules are a pain
@@ -18,7 +18,7 @@ Url:	http://hydrogen-music.org/
 Source0:	%{name}-%{version}.tar.xz
 Patch0:	hydrogen-1.2.5-use-ladish-instead-of-lash.patch
 BuildRequires:	appstream-util
-BuildRequires:	cmake >= 3.8
+BuildRequires:	cmake >= 3.16
 BuildRequires:	desktop-file-utils
 BuildRequires:	doxygen
 BuildRequires:	git
@@ -39,6 +39,7 @@ BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(audiofile)
 BuildRequires:	pkgconfig(flac)
 BuildRequires:	pkgconfig(flac++)
+BuildRequires:	pkgconfig(gl)
 BuildRequires:	pkgconfig(jack)
 BuildRequires:	pkgconfig(liblash)
 BuildRequires:	pkgconfig(libarchive)
@@ -47,6 +48,7 @@ BuildRequires:	pkgconfig(liblo)
 BuildRequires:	pkgconfig(libpng)
 BuildRequires:	pkgconfig(libpulse)
 BuildRequires:	pkgconfig(lrdf)
+BuildRequires:	pkgconfig(opus)
 BuildRequires:	pkgconfig(portaudio-2.0)
 BuildRequires:	pkgconfig(portmidi)
 BuildRequires:	pkgconfig(raptor)
@@ -54,14 +56,16 @@ BuildRequires:	pkgconfig(raptor)
 # but hydrogen can detect the binary and use it properly at runtime
 #BuildRequires:	pkgconfig(rubberband)
 BuildRequires:	pkgconfig(sndfile)
+BuildRequires:	pkgconfig(vulkan)
 BuildRequires:	pkgconfig(zlib)
-Requires:	rubberband
+Requires:		rubberband
 
 %description
 Hydrogen is an advanced drum machine for GNU/Linux. Its main goal is to bring
 professional yet simple and intuitive pattern-based drum programming.
 
 %files
+%license COPYING
 %doc CHANGELOG.md README.md
 %doc data/new_tutorial/*
 %{_bindir}/%{name}
@@ -115,7 +119,7 @@ which use %{name}.
 	-DWANT_RUBBERBAND=OFF \
 	-DWANT_QT6=ON \
 	-DWANT_LASH=ON \
-	-DWANT_LIBTAR=ON \
+	-DWANT_LIBTAR=OFF \
 	-DWANT_LRDF=ON \
 	-DWANT_PORTAUDIO=ON \
 	-DWANT_PORTMIDI=ON \
